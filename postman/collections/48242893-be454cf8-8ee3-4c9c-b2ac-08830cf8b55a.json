@@ -1,0 +1,895 @@
+{
+	"info": {
+		"_postman_id": "48242893-be454cf8-8ee3-4c9c-b2ac-08830cf8b55a",
+		"name": "Team77 BookSAN API Collection Final",
+		"description": "API collection for BookSAN Learning Progress Tracker system.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Register User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    var jsonData = pm.response.json();",
+							"    if (jsonData.token) {",
+							"        pm.environment.set('auth_token', jsonData.token);",
+							"    }",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"id": "8ec63ddc-9d6f-4bc5-bf35-18ecb9eeba33"
+					}
+				}
+			],
+			"id": "48242893-b2e525f9-e8d8-4f0b-bf6b-12ff6652cd3d",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Eisen Ed Briones\",\n    \"email\": \"ebriones@gmail.com\",\n    \"password\": \"password123\",\n    \"address\": \"123 Main St\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				},
+				"description": "Register a new user account"
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    var jsonData = pm.response.json();",
+							"    if (jsonData.token) {",
+							"        pm.environment.set('auth_token', jsonData.token);",
+							"        console.log('Token saved:', jsonData.token);",
+							"    }",
+							"}"
+						],
+						"type": "text/javascript",
+						"id": "36f9ddf7-ac6d-46f8-b16f-0c114268fb4a"
+					}
+				}
+			],
+			"id": "48242893-a98d3431-eef3-4edb-9320-332545de1d4c",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Eisen Ed Briones\",\n    \"email\": \"ebriones@gmail.com\",\n    \"password\": \"password123\",\n    \"address\": \"123 Main St\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				},
+				"description": "Login with email and password to get authentication token"
+			},
+			"response": []
+		},
+		{
+			"name": "Logout",
+			"id": "48242893-3ef0fb3a-81c6-482e-b9c5-e257e9926dbc",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/auth/logout",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"auth",
+						"logout"
+					]
+				},
+				"description": "Logout and invalidate current session"
+			},
+			"response": []
+		},
+		{
+			"name": "Create Course",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    var jsonData = pm.response.json();",
+							"    if (jsonData._id) {",
+							"        pm.environment.set('course_id', jsonData._id);",
+							"    }",
+							"}"
+						],
+						"type": "text/javascript",
+						"id": "7a5ebb0e-5528-48c5-8b60-ca585a2d5f7f"
+					}
+				}
+			],
+			"id": "48242893-36faa724-e854-466b-b2d4-134f15a83dec",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Introduction to Web Development\",\n    \"description\": \"Learn the fundamentals of web development including HTML, CSS, and JavaScript\",\n    \"category\": \"Web Development\",\n    \"difficulty\": \"Beginner\",\n    \"duration\": {\n        \"weeks\": 8,\n        \"hoursPerWeek\": 5\n    },\n    \"estimatedCompletionTime\": 40,\n    \"prerequisites\": [\"Basic computer skills\"],\n    \"learningObjectives\": [\n        \"Understand HTML structure\",\n        \"Style web pages with CSS\",\n        \"Add interactivity with JavaScript\"\n    ],\n    \"syllabus\": [\n        {\n            \"moduleTitle\": \"HTML Basics\",\n            \"topics\": [\"Tags\", \"Elements\", \"Attributes\"],\n            \"estimatedHours\": 8\n        },\n        {\n            \"moduleTitle\": \"CSS Fundamentals\",\n            \"topics\": [\"Selectors\", \"Properties\", \"Layout\"],\n            \"estimatedHours\": 10\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/courses",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"courses"
+					]
+				},
+				"description": "Create a new course (Instructor/Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "Create User (Admin)",
+			"id": "48242893-d1e4e40e-2c59-4f11-8aa9-2afc2d3088d4",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Eisen Ed Briones\",\n    \"email\": \"ebriones@gmail.com\",\n    \"password\": \"password1234\",\n    \"address\": \"123 Main St\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/admin/users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"admin",
+						"users"
+					]
+				},
+				"description": "Create a new user (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "List Users",
+			"id": "48242893-1f3b1dd1-48bd-48f7-a52c-dcef339aeea7",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/admin/users?search=&role=",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"admin",
+						"users"
+					],
+					"query": [
+						{
+							"key": "search",
+							"value": "",
+							"description": "Search by name or email"
+						},
+						{
+							"key": "role",
+							"value": "",
+							"description": "Filter by role: student, instructor, admin"
+						}
+					]
+				},
+				"description": "List all users with optional search and filtering"
+			},
+			"response": []
+		},
+		{
+			"name": "Get User by ID",
+			"id": "48242893-9b97e2d4-4254-4e8f-bfad-c08b35bf7b76",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/admin/users/:userId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"admin",
+						"users",
+						":userId"
+					],
+					"variable": [
+						{
+							"id": "65a9ca09-768b-4135-bae9-0dd25e51a546",
+							"key": "userId",
+							"value": "45323jnkjn3k2n5"
+						}
+					]
+				},
+				"description": "Get user details by ID"
+			},
+			"response": []
+		},
+		{
+			"name": "Update User",
+			"id": "48242893-3fd68eba-0711-4264-b213-9d621d18d78f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"role\": \"instructor\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/admin/users/:userId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"admin",
+						"users",
+						":userId"
+					],
+					"variable": [
+						{
+							"id": "47838555-b973-45fd-94fd-bb303b9daf85",
+							"key": "userId",
+							"value": "45323jnkjn3k2n5"
+						}
+					]
+				},
+				"description": "Update user role (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete User",
+			"id": "48242893-34834edf-3f21-43ae-bfa7-d3dcfd5e8d18",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/admin/users/:userId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"admin",
+						"users",
+						":userId"
+					],
+					"variable": [
+						{
+							"id": "f77c8c23-da42-4022-8da0-79ad95bdabfe",
+							"key": "userId",
+							"value": "45323jnkjn3k2n5"
+						}
+					]
+				},
+				"description": "Delete a user (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "Update User Roles",
+			"id": "48242893-65dc81f0-8f1c-4225-ba3a-67a7c3c1fa4f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"role\": \"admin\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/admin/users/:userId/roles",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"admin",
+						"users",
+						":userId",
+						"roles"
+					],
+					"variable": [
+						{
+							"id": "9fceb7d5-55c2-4a08-84e4-366a46105a41",
+							"key": "userId",
+							"value": "45323jnkjn3k2n5"
+						}
+					]
+				},
+				"description": "Update user role (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "List Courses",
+			"id": "48242893-7b8c9f34-a4a3-4858-8edf-a3fedb73e51f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/courses?page=1&limit=10&category=&difficulty=&search=&sortBy=createdAt&sortOrder=desc",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"courses"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						},
+						{
+							"key": "category",
+							"value": ""
+						},
+						{
+							"key": "difficulty",
+							"value": ""
+						},
+						{
+							"key": "search",
+							"value": ""
+						},
+						{
+							"key": "sortBy",
+							"value": "createdAt"
+						},
+						{
+							"key": "sortOrder",
+							"value": "desc"
+						}
+					]
+				},
+				"description": "Get all courses with pagination and filtering"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Course by ID",
+			"id": "48242893-3a986d72-0301-4497-abd1-5add7f002a73",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/courses/:courseId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"courses",
+						":courseId"
+					],
+					"variable": [
+						{
+							"id": "c0c480da-40cb-4acc-b961-707125abbb12",
+							"key": "courseId",
+							"value": "{{course_id}}"
+						}
+					]
+				},
+				"description": "Get single course details by ID"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Course",
+			"id": "48242893-cd842a32-9c6e-46a9-b5f3-cfd1f585deda",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Advanced Web Development\",\n    \"description\": \"Updated course description\",\n    \"difficulty\": \"Intermediate\",\n    \"isActive\": true\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/courses/:courseId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"courses",
+						":courseId"
+					],
+					"variable": [
+						{
+							"id": "fb4d0b52-1bfd-49fd-a71a-fdfdeaba49ac",
+							"key": "courseId",
+							"value": "{{course_id}}"
+						}
+					]
+				},
+				"description": "Update course details (Instructor/Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Course",
+			"id": "48242893-2abba613-b34a-4a3f-92c1-76537918258c",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/courses/:courseId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"courses",
+						":courseId"
+					],
+					"variable": [
+						{
+							"id": "d535eb0c-9082-4ee0-9bb5-6f98b41d13af",
+							"key": "courseId",
+							"value": "{{course_id}}"
+						}
+					]
+				},
+				"description": "Delete a course (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "Create Module",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    var jsonData = pm.response.json();",
+							"    if (jsonData._id) {",
+							"        pm.environment.set('module_id', jsonData._id);",
+							"    }",
+							"}"
+						],
+						"type": "text/javascript",
+						"id": "3e0de602-1534-4126-b323-a125f75e2248"
+					}
+				}
+			],
+			"id": "48242893-2ad1a885-77eb-487e-bb22-91a155b3f553",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"JavaScript Fundamentals\",\n    \"description\": \"Learn the basics of JavaScript programming\",\n    \"courseId\": \"{{course_id}}\",\n    \"week\": 3,\n    \"estimatedDuration\": 120,\n    \"difficulty\": \"Beginner\",\n    \"topics\": [\"Variables\", \"Functions\", \"Arrays\", \"Objects\"],\n    \"learningObjectives\": [\n        \"Understand JavaScript syntax\",\n        \"Work with data types\",\n        \"Create functions\"\n    ],\n    \"prerequisites\": {\n        \"modules\": [],\n        \"skills\": [\"HTML\", \"CSS\"],\n        \"courses\": []\n    }\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/modules",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"modules"
+					]
+				},
+				"description": "Create a new module for a course"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Course Modules",
+			"id": "48242893-f25711f0-f358-434e-8e4b-94a5726f0fdb",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/modules/course/:courseId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"modules",
+						"course",
+						":courseId"
+					],
+					"variable": [
+						{
+							"id": "f42ed037-e990-48a9-8ac6-630141ecbb19",
+							"key": "courseId",
+							"value": "{{course_id}}"
+						}
+					]
+				},
+				"description": "Get all modules for a specific course"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Module by ID",
+			"id": "48242893-c4d36a95-bf9d-4677-b2ae-68435d2846d3",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/modules/:moduleId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"modules",
+						":moduleId"
+					],
+					"variable": [
+						{
+							"id": "2bd747dc-edeb-4d1b-a681-e78f4221bfd3",
+							"key": "moduleId",
+							"value": "{{module_id}}"
+						}
+					]
+				},
+				"description": "Get module details by ID"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Module",
+			"id": "48242893-83058021-e988-4f62-9c72-d4079cf8ef47",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Advanced JavaScript Concepts\",\n    \"description\": \"Deep dive into JavaScript\",\n    \"estimatedDuration\": 150,\n    \"difficulty\": \"Intermediate\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/modules/:moduleId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"modules",
+						":moduleId"
+					],
+					"variable": [
+						{
+							"id": "23e1dea6-b5d6-4e76-a62b-f36c869d11cf",
+							"key": "moduleId",
+							"value": "{{module_id}}"
+						}
+					]
+				},
+				"description": "Update module details"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Module",
+			"id": "48242893-21ce211e-8901-4fcf-be78-5ae75f39097e",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/modules/:moduleId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"modules",
+						":moduleId"
+					],
+					"variable": [
+						{
+							"id": "163b5e12-e51a-438d-910a-ab3ab54a0677",
+							"key": "moduleId",
+							"value": "{{module_id}}"
+						}
+					]
+				},
+				"description": "Delete a module"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				],
+				"id": "78b93905-e493-4c2c-aa3d-3d2a2f7bb82b"
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				],
+				"id": "68e7fafb-1dad-49fd-b92e-0ea762752166"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "course_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "module_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
