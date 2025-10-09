@@ -851,6 +851,18 @@
 				"description": "Delete a module"
 			},
 			"response": []
+		},
+		{
+			"name": "New Request",
+			"id": "48242893-abcf48f7-629b-44f5-ac52-23a9d65376af",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
 		}
 	],
 	"event": [
